@@ -21,12 +21,12 @@ spec:
         - name: wait-for-facedb-mqtt
           image: busybox:1.28
           command: ['sh', '-c', 'echo "FaceDB is MQTT-based, no HTTP port to check"; sleep 5;']
-        - name: wait-for-sensordb-mqtt
-          image: busybox:1.28
-          command: ['sh', '-c', 'echo "SensorDB is MQTT-based, no HTTP port to check"; sleep 5;']
+        # - name: wait-for-sensordb-mqtt
+        #   image: busybox:1.28
+        #   command: ['sh', '-c', 'echo "SensorDB is MQTT-based, no HTTP port to check"; sleep 5;']
       containers:
         - name: servicedb
-          image: ghcr.io/smarter-project/dbmodule-servicedb:latest
+          image: ghcr.io/smarter-project/dbmodule-servicedb:secface_demo
           imagePullPolicy: IfNotPresent
           env:
             - name: MQTT_BROKER

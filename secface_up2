@@ -1,0 +1,6 @@
+
+# Deploy DB modules
+
+kubectl apply -f dbmodule_facedb.yaml
+kubectl apply -f dbmodule_servicedb.yaml
+

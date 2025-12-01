@@ -1,0 +1,6 @@
+
+# Deploy DB modules
+kubectl apply -f dbmodule_persistent_volumes.yaml
+kubectl apply -f dbmodule_data_init.yaml
+
+

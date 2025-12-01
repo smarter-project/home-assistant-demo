@@ -1,0 +1,6 @@
+
+# Clean up DB modules
+
+kubectl delete -f dbmodule_data_init.yaml
+kubectl delete -f dbmodule_persistent_volumes.yaml
+

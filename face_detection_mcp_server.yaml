@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: face-mcp
-          image: ghcr.io/smarter-project/face-recognition-db-mcp:latest
+          image: ghcr.io/smarter-project/face-recognition-db-mcp:secface_demo
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 7000

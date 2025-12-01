@@ -1,0 +1,7 @@
+
+# Clean up DB modules
+
+kubectl delete -f dbmodule_servicedb.yaml
+kubectl delete -f dbmodule_facedb.yaml
+
+
