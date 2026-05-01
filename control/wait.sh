@@ -1,6 +1,6 @@
 #!/bin/sh -fvx
 
-
+SIMULATE=1
 HOST="mosquitto"
 PORT=1883
 

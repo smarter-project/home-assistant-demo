@@ -1,12 +1,12 @@
 services:
   data:
     container_name: data
+    build:
+      context: .
     image: ha_data:1.0
     volumes:
       - ha_config:/data/config
       - ha_mosquitto:/mosquitto
-    depends_on:
-       - homeassistant
     networks:
        - backend
 
@@ -17,7 +17,18 @@ services:
       - ha_config:/config
       - /etc/localtime:/etc/localtime:ro
     environment:
-      - Europe/London
+      - TZ=Europe/London
+    depends_on:
+      data:
+        condition: service_started
+      mosquitto:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import sys, urllib.request; urllib.request.urlopen('http://127.0.0.1:8123/', timeout=5); sys.exit(0)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
     ports:
       - 8123:8123
     networks:
@@ -27,7 +38,14 @@ services:
     image: eclipse-mosquitto
     container_name: mosquitto
     depends_on:
-       - data    
+      data:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -p 1883 -t healthcheck -m ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
     networks:
       - backend
     volumes:
